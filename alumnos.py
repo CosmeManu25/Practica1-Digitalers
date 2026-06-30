@@ -4,4 +4,11 @@ def mostrar_alumnos(lista):
     for elem in lista:
         print(elem)
 
-mostrar_alumnos(alumnos)
+def buscar_alumno(nombre, lista):
+
+    for elem in lista:  
+        if nombre == elem:
+            print(f"{nombre} se encuentra en la lista")
+            break
+
+
