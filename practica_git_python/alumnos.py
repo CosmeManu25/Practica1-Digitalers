@@ -2,16 +2,23 @@ import os, time
 alumnos = ["Manuel", "Fabio", "Valentina", "Carla", "Jorge", "Sofia", "Lucas", "Mateo", "Malena", "Juan Pablo"]
 
 def mostrar_alumnos(lista):
+    listado = ""
     for elem in lista:
-        print(elem, end=" - ")
+        listado = listado + elem + " - "
+    print(listado)
 
 def buscar_alumno(nombre, lista):
-
+    encontrado = False
     for elem in lista:  
         if nombre == elem:
-            print(f"{nombre} se encuentra en la lista")
-            break
+            encontrado = True
+            break     
 
+    if encontrado:
+        print(f"{nombre} se encuentra en la lista")
+    else:
+        print(f"{nombre} no encontrado")
+          
 def contar_alumnos(lista):
     i=0
     for elem in lista:
@@ -41,14 +48,14 @@ while True:
     elif opc == 2:
         alumno = input("Ingrese nombre del alumno a buscar: ")
         buscar_alumno(alumno, alumnos)
-        print(f"Se agrego a {alumno} a la lista")
-
+        
     elif opc == 3:
         contar_alumnos(alumnos)
 
     elif opc == 4:
         nombre = input("Ingrese un alumno a incorporar: ")
         incorporar_alumno(nombre, alumnos)
+        print(f"Se agrego a {nombre} a la lista")
 
     elif opc == 5:
         print("Hasta pronto!")
@@ -57,5 +64,5 @@ while True:
     else: 
         print("Opcion incorrecta, ingrese nuevamente")
 
-    time.sleep(3)
+    time.sleep(2)
     os.system('cls')
