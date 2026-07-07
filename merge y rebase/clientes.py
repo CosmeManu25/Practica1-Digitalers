@@ -1,0 +1,1 @@
+clientes = ["Maria", "Magali", "Manuel", "Monica", "Lorenzo"]
